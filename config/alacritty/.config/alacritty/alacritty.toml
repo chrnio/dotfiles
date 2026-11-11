@@ -1,0 +1,85 @@
+
+# --- Font ---
+[font]
+size = 11.0
+
+[font.normal]
+family = "SauceCodePro NFM"
+style = "Medium"
+
+[font.bold]
+family = "SauceCodePro NFM"
+style = "Bold"
+
+[font.italic]
+family = "SauceCodePro NFM"
+style = "Medium"
+
+[font.bold_italic]
+family = "SauceCodePro NFM"
+style = "BoldItalic"
+
+# --- Window ---
+[window]
+padding = { x = 3, y = 1 }
+opacity = 1.0
+decorations = "None"
+dynamic_title = true
+
+# --- Scrolling ---
+[scrolling]
+history = 10000
+multiplier = 5
+
+# --- Cursor ---
+[cursor]
+style = { shape = "Beam", blinking = "Never" }
+unfocused_hollow = false
+
+# --- Mouse ---
+[mouse]
+hide_when_typing = true
+
+# --- Shell ---
+[terminal.shell]
+program = "/bin/zsh"
+args = ["-c", "exec zellij"]
+
+[general]
+# ~/.config/alacritty/alacritty.toml
+
+import = [
+  "~/.config/alacritty/themes/onedark.toml",
+]
+
+# --- Keybindings ---
+[keyboard]
+bindings = [
+  # Copy / Paste
+  { key = "C", mods = "Control|Shift", action = "Copy" },
+  { key = "V", mods = "Control|Shift", action = "Paste" },
+
+  # Scrollback
+  { key = "PageUp", mods = "Control|Shift", action = "ScrollPageUp" },
+  { key = "PageDown", mods = "Control|Shift", action = "ScrollPageDown" },
+  { key = "Home", mods = "Control|Shift", action = "ScrollToTop" },
+  { key = "End", mods = "Control|Shift", action = "ScrollToBottom" },
+
+  # Font size
+  { key = "Equals", mods = "Control|Shift", action = "IncreaseFontSize" },
+  { key = "Minus", mods = "Control|Shift", action = "DecreaseFontSize" },
+  { key = "0", mods = "Control|Shift", action = "ResetFontSize" },
+]
+
+# Alacritty hint binding (for opening URLs)
+[[hints.enabled]]
+command = "xdg-open"
+binding = { key = "E", mods = "Control|Shift" }
+hyperlinks = true
+post_processing = true
+persist = false
+mouse.enabled = true
+
+# --- Misc ---
+[terminal]
+osc52 = "CopyPaste"
