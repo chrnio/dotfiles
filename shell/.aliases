@@ -5,14 +5,13 @@ alias ....='cd ../../..'
 alias -- -='cd -'
 
 # Listing
-alias ls='eza --group-directories-first'
-alias ll='eza -lh --group-directories-first --git --icons=auto'
+#alias ls='eza --group-directories-first'
+alias ls='eza -lh --group-directories-first --git --icons=auto'
 alias la='eza -lah --group-directories-first --git --icons=auto'
 alias lt='eza --tree --level=2 --group-directories-first --icons=auto'
 
 # Concatenate
-alias cat='bat --paging=never'
-alias catp='bat --style=plain --paging=never'
+alias cat='bat --style=plain --paging=never'
 alias rcat='command cat'
 
 # top -> btop
@@ -61,10 +60,3 @@ alias zal='nvim ~/.aliases'
 alias szrc='source ~/.zshrc'
 alias ff='fastfetch'
 alias down='aria2c -x16 -s16 -k1M'
-
-# global aliases (zsh only): `cmd H`, `cmd G foo`
-# alias -g H='| head'
-# alias -g T='| tail'
-# alias -g G='| grep'
-# alias -g L='| less'
-# alias -g NE='2>/dev/null'
