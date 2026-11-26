@@ -5,43 +5,24 @@ alias ....='cd ../../..'
 alias -- -='cd -'
 
 # Listing
-#alias ls='eza --group-directories-first'
-alias ls='eza -lh --group-directories-first --git --icons=auto'
+alias ls='eza --group-directories-first'
+alias ll='eza -lh --group-directories-first --git --icons=auto'
 alias la='eza -lah --group-directories-first --git --icons=auto'
-alias lt='eza --tree --level=2 --group-directories-first --icons=auto'
-
-# Concatenate
-alias cat='bat --style=plain --paging=never'
-alias rcat='command cat'
-
-# top -> btop
-alias top='btop'
-alias rtop='command top'
-
-# safety
-alias cp='cp -iv'
-alias mv='mv -iv'
-
-# Removing files
-alias rm='trash-put'
-alias rrm='command rm -iv'
-alias tl='trash-list'
-alias tre='trash-restore'
-alias te='trash-empty'
 
 # Search
 alias rg='rg --smart-case'
 alias mkdir='mkdir -p'
 
-# Make output readable
+# System utilities
 alias df='df -h'
 alias du='du -sh'
 alias free='free -h'
-alias grep='grep --color=auto'
-alias diff='diff --color=auto'
-alias ip='ip -color=auto'
 
-# Git commands
+# Safety
+alias cp='cp -iv'
+alias mv='mv -iv'
+
+# Git
 alias gs='git status -sb'
 alias ga='git add'
 alias gc='git commit'
@@ -49,14 +30,13 @@ alias gcm='git commit -m'
 alias gp='git push'
 alias gl='git pull'
 alias gd='git diff'
-alias glog='git log --oneline --graph --decorate --all'
+alias glog='git log --oneline --graph --decorate'
 
-# Config and utilities
-alias vim='nvim'
+# Utilities
+alias bat='bat --style=plain --paging=never'
 alias lg='lazygit'
-alias kconf='nvim ~/.config/kitty/kitty.conf'
-alias zrc='nvim ~/.zshrc'
-alias zal='nvim ~/.aliases'
-alias szrc='source ~/.zshrc'
-alias ff='fastfetch'
 alias down='aria2c -x16 -s16 -k1M'
+alias vim='nvim'
+alias ff='fastfetch'
+alias zrc='nvim ~/.zshrc'
+alias fm='yazi'

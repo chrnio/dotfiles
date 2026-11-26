@@ -1,0 +1,1 @@
+lazygit yazi zellij librewolf ddcutil brightnessctl zsh stow neovim tree-sitter-cli ripgrep fzf fd-find eza atuin git-delta zoxide direnv emacs-pgtk aria2 yt-dlp btop clang cmake python3 uv rustup go nodejs unrar unzip

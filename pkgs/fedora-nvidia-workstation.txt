@@ -1,4 +1,0 @@
-akmod-nvidia
-xorg-x11-drv-nvidia-cuda
-libva-nvidia-driver
-broadcom-wl

@@ -1,4 +1,6 @@
-### zinit bootstrap
+### Dependencies: zsh, git, neovim, fzf, fd, bat, eza, atuin, zoxide, direnv
+
+### zinit Bootstrap
 ZINIT_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/zinit/zinit.git"
 if [[ ! -d "$ZINIT_HOME" ]]; then
     mkdir -p "$(dirname "$ZINIT_HOME")"
@@ -6,44 +8,46 @@ if [[ ! -d "$ZINIT_HOME" ]]; then
 fi
 source "$ZINIT_HOME/zinit.zsh"
 
-### zsh-vi-mode plugin loaded first
-# ZVM_INIT_MODE=sourcing
-# ZVM_LINE_INIT_MODE=$ZVM_MODE_INSERT
-# zinit ice depth=1
-# zinit light jeffreytse/zsh-vi-mode
-
-### Plugins (turbo mode), order matters here btw
+### Plugins (only what fzf-tab needs)
 zinit ice wait lucid blockf atpull'zinit creinstall -q .'
 zinit light zsh-users/zsh-completions
 
 zinit ice wait lucid atinit'ZINIT[COMPINIT_OPTS]=-C; zicompinit; zicdreplay'
 zinit light Aloxaf/fzf-tab
 
-zinit ice wait lucid atload'_zsh_autosuggest_start'
-zinit light zsh-users/zsh-autosuggestions
+### Palette
+# Catppuccin Mocha
+# c_fg='#cdd6f4'
+# c_fg_hi='#bac2de'
+# c_bg_hi='#313244'
+# c_muted='#7f849c'
+# c_subtle='#45475a'
+# c_red='#f38ba8'
+# c_green='#a6e3a1'
+# c_yellow='#f9e2af'
+# c_blue='#89b4fa'
+# c_magenta='#f5c2e7'
+# c_cyan='#94e2d5'
+# export BAT_THEME='Catppuccin Mocha'
 
-zinit ice wait lucid
-zinit light hlissner/zsh-autopair
-
-zinit ice wait lucid
-zinit light MichaelAquilina/zsh-you-should-use
-
-zinit ice wait lucid
-zinit light zdharma-continuum/fast-syntax-highlighting
-
-# Must load after syntax highlighting.
-zinit ice wait lucid atload'
-    bindkey "^[[A" history-substring-search-up
-    bindkey "^[[B" history-substring-search-down
-    bindkey -M vicmd "k" history-substring-search-up
-    bindkey -M vicmd "j" history-substring-search-down'
-zinit light zsh-users/zsh-history-substring-search
+# One Dark Pro
+c_fg='#abb2bf'
+c_fg_hi='#dcdfe4'
+c_bg_hi='#2c313a'
+c_muted='#5c6370'
+c_subtle='#3e4451'
+c_red='#e06c75'
+c_green='#98c379'
+c_yellow='#e5c07b'
+c_blue='#61afef'
+c_magenta='#c678dd'
+c_cyan='#56b6c2'
+export BAT_THEME='TwoDark'
 
 ### Environment
 export EDITOR="nvim"
 export VISUAL="$EDITOR"
 export MANPAGER='nvim +Man!'
-export BAT_THEME="TwoDark"   # Atom One Dark
 
 export XDG_CONFIG_HOME="$HOME/.config"
 export XDG_DATA_HOME="$HOME/.local/share"
@@ -78,21 +82,21 @@ zstyle ':completion:*' cache-path "${XDG_CACHE_HOME}/zsh/compcache"
 zstyle ':completion:*:git-checkout:*' sort false
 zstyle ':completion:*:*:kill:*:processes' list-colors '=(#b) #([0-9]#)*=0=01;31'
 
-### fzf-tab
+### Fzf-tab
 zstyle ':fzf-tab:*' use-fzf-default-opts yes
 zstyle ':fzf-tab:*' fzf-pad 4
 zstyle ':fzf-tab:*' prefix ''
 
-zstyle ':fzf-tab:*' group-colors \
-    $'\033[38;2;97;175;239m' \
-    $'\033[38;2;198;120;221m' \
-    $'\033[38;2;86;182;194m' \
-    $'\033[38;2;229;192;123m' \
-    $'\033[38;2;224;108;117m' \
-    $'\033[38;2;152;195;121m'
+# Hex palette to truecolor escapes.
+typeset -a _fzf_tab_groups
+for _c in $c_blue $c_magenta $c_cyan $c_yellow $c_red $c_green; do
+    _fzf_tab_groups+=($'\e'"[38;2;$((16#${_c[2,3]}));$((16#${_c[4,5]}));$((16#${_c[6,7]}))m")
+done
+zstyle ':fzf-tab:*' group-colors $_fzf_tab_groups
+unset _c _fzf_tab_groups
 zstyle ':fzf-tab:*' switch-group '<' '>'
 
-# Previews: directories via eza, files via bat.
+# Previews: eza for dirs, bat for files.
 zstyle ':fzf-tab:complete:(cd|z|zi|pushd|eza|ls):*' \
     fzf-preview 'eza -1 --color=always --group-directories-first $realpath'
 zstyle ':fzf-tab:complete:(cat|bat|nvim|vim|less):*' \
@@ -105,12 +109,9 @@ zstyle ':fzf-tab:complete:git-(add|diff|restore):*' fzf-preview 'git diff --colo
 zstyle ':fzf-tab:complete:git-log:*' fzf-preview 'git log --oneline --color=always $word'
 
 ### Keybindings
-
-# bindkey calls below apply to insert mode.
 autoload -Uz edit-command-line
 zle -N edit-command-line
 
-# Up/Down are bound by zsh-history-substring-search (see plugins).
 bindkey '^[[1;5C' forward-word
 bindkey '^[[1;5D' backward-word
 bindkey '^[[H' beginning-of-line
@@ -118,52 +119,39 @@ bindkey '^[[F' end-of-line
 bindkey '^[[3~' delete-char
 bindkey '^H' backward-kill-word
 bindkey '^[[3;5~' kill-word
-bindkey '^ ' autosuggest-accept
 bindkey '^X^E' edit-command-line
 
-# Make word motions/kills stop at / . - = so Ctrl+Backspace deletes one path segment.
 WORDCHARS='*?_[]~&;!#$%^(){}<>'
 
 ### FZF
 export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 export FZF_ALT_C_COMMAND='fd --type d --hidden --follow --exclude .git'
-# One Dark palette, green borders to match zellij.
-export FZF_DEFAULT_OPTS='
+
+export FZF_DEFAULT_OPTS="
 --height=50%
 --layout=reverse
 --border=rounded
 --info=inline-right
---prompt="> "
---pointer=">"
---marker="+"
---scrollbar="|"
---color=fg:#abb2bf,bg:-1,hl:#98c379
---color=fg+:#dcdfe4,bg+:#2c313a,hl+:#98c379:bold
---color=border:#98c379,label:#98c379,preview-border:#98c379
---color=prompt:#61afef,query:#dcdfe4,pointer:#98c379,marker:#e5c07b
---color=info:#5c6370,spinner:#c678dd,header:#61afef
---color=gutter:-1,scrollbar:#3e4451,separator:#3e4451
+--prompt='> '
+--pointer='>'
+--marker='+'
+--scrollbar='|'
+--color=fg:$c_fg,bg:-1,hl:$c_green
+--color=fg+:$c_fg_hi,bg+:$c_bg_hi,hl+:$c_green:bold
+--color=border:$c_green,label:$c_green,preview-border:$c_green
+--color=prompt:$c_blue,query:$c_fg_hi,pointer:$c_green,marker:$c_yellow
+--color=info:$c_muted,spinner:$c_magenta,header:$c_blue
+--color=gutter:-1,scrollbar:$c_subtle,separator:$c_subtle
 --bind=ctrl-j:down,ctrl-k:up
-'
+"
 export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers --line-range=:300 {}'"
 export FZF_ALT_C_OPTS="--preview 'eza --tree --level=2 --color=always {}'"
 
 (( $+commands[fzf] )) && source <(fzf --zsh)
 
-### atuin: Ctrl+R, loaded after fzf, replaces its functionality here...Up arrow for nav
+### Atuin, replaces fzf Ctrl+R.
 (( $+commands[atuin] )) && eval "$(atuin init zsh --disable-up-arrow)"
-
-HISTORY_SUBSTRING_SEARCH_ENSURE_UNIQUE=1
-HISTORY_SUBSTRING_SEARCH_HIGHLIGHT_FOUND='bold,fg=magenta'
-HISTORY_SUBSTRING_SEARCH_HIGHLIGHT_NOT_FOUND='bold,fg=red'
-
-YSU_MESSAGE_POSITION='after'
-
-### Autosuggestions
-ZSH_AUTOSUGGEST_STRATEGY=(history completion)
-ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'
-ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=20
 
 ### History
 HISTFILE="$HOME/.zsh_history"
@@ -189,7 +177,7 @@ setopt GLOB_DOTS
 setopt NULL_GLOB
 setopt INTERACTIVE_COMMENTS
 setopt NO_BEEP
-setopt NO_CLOBBER             # use >| to overwrite on purpose
+setopt NO_CLOBBER             # Use >| to overwrite.
 setopt COMPLETE_IN_WORD
 setopt ALWAYS_TO_END
 
@@ -197,11 +185,11 @@ setopt ALWAYS_TO_END
 [[ -f "$HOME/.aliases" ]] && source "$HOME/.aliases"
 
 ### Prompt
-PROMPT='%B%F{green}%n@%m%f%b:%B%F{green}%~%f%b$ '
-#(( $+commands[starship] )) && eval "$(starship init zsh)"
+#PROMPT='%B%F{green}%n@%m%f%b:%B%F{green}%~%f%b$ '
+(( $+commands[starship] )) && eval "$(starship init zsh)"
 
-### direnv
+### Direnv
 (( $+commands[direnv] )) && eval "$(direnv hook zsh)"
 
-### zoxide
+### Zoxide
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh --cmd cd)"
