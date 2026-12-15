@@ -185,8 +185,9 @@ setopt ALWAYS_TO_END
 [[ -f "$HOME/.aliases" ]] && source "$HOME/.aliases"
 
 ### Prompt
-#PROMPT='%B%F{green}%n@%m%f%b:%B%F{green}%~%f%b$ '
-(( $+commands[starship] )) && eval "$(starship init zsh)"
+#PROMPT='%B%F{green}%n@%m%f%b:%B%F{green}%~%f%b$ ' # normal
+PROMPT='%B%F{#989898}%n@%m%f%b:%B%F{#2fafff}%~%f%b$ ' # modus
+#(( $+commands[starship] )) && eval "$(starship init zsh)"
 
 ### Direnv
 (( $+commands[direnv] )) && eval "$(direnv hook zsh)"
