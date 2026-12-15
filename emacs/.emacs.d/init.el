@@ -15,6 +15,9 @@
 (when (file-exists-p custom-file)
   (load custom-file nil 'nomessage))
 
+;; Follow symlinks by default
+(setq vc-follow-symlinks t)
+
 ;; Appearance
 (setq ring-bell-function #'ignore)
 
