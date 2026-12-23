@@ -1,0 +1,1 @@
+dolphin dolphin-plugins konsole okular ark kate filelight gwenview kwalletmanager kcalc kcolorchooser kfind kclock haruna neochat kleopatra arianna

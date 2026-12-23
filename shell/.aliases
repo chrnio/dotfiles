@@ -1,0 +1,42 @@
+# Navigation
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+alias -- -='cd -'
+
+# Listing
+alias ls='eza --group-directories-first'
+alias ll='eza -lh --group-directories-first --git --icons=auto'
+alias la='eza -lah --group-directories-first --git --icons=auto'
+
+# Search
+alias rg='rg --smart-case'
+alias mkdir='mkdir -p'
+
+# System utilities
+alias df='df -h'
+alias du='du -sh'
+alias free='free -h'
+
+# Safety
+alias cp='cp -iv'
+alias mv='mv -iv'
+
+# Git
+alias gs='git status -sb'
+alias ga='git add'
+alias gc='git commit'
+alias gcm='git commit -m'
+alias gp='git push'
+alias gl='git pull'
+alias gd='git diff'
+alias glog='git log --oneline --graph --decorate'
+
+# Utilities
+alias bat='bat --style=plain --paging=never'
+alias lg='lazygit'
+alias down='aria2c -x16 -s16 -k1M'
+alias vim='nvim'
+alias ff='fastfetch'
+alias zrc='nvim ~/.zshrc'
+alias fm='yazi'
