@@ -1,0 +1,65 @@
+# One Dark Pro Green
+
+# Base
+theme[main_bg]="#282c34"
+theme[main_fg]="#abb2bf"
+theme[title]="#98c379"
+theme[hi_fg]="#98c379"
+theme[selected_bg]="#3e4451"
+theme[selected_fg]="#98c379"
+theme[inactive_fg]="#7f848e"
+theme[graph_text]="#abb2bf"
+theme[meter_bg]="#3e4451"
+theme[proc_misc]="#56b6c2"
+
+# Borders
+theme[cpu_box]="#98c379"
+theme[mem_box]="#98c379"
+theme[net_box]="#98c379"
+theme[proc_box]="#98c379"
+theme[div_line]="#3e4451"
+
+# Temperature
+theme[temp_start]="#98c379"
+theme[temp_mid]="#e5c07b"
+theme[temp_end]="#e06c75"
+
+# CPU
+theme[cpu_start]="#98c379"
+theme[cpu_mid]="#e5c07b"
+theme[cpu_end]="#e06c75"
+
+# Free memory
+theme[free_start]="#e06c75"
+theme[free_mid]="#e5c07b"
+theme[free_end]="#98c379"
+
+# Cached memory
+theme[cached_start]="#3e4451"
+theme[cached_mid]="#61afef"
+theme[cached_end]="#56b6c2"
+
+# Available memory
+theme[available_start]="#e06c75"
+theme[available_mid]="#e5c07b"
+theme[available_end]="#98c379"
+
+# Used memory
+theme[used_start]="#98c379"
+theme[used_mid]="#e5c07b"
+theme[used_end]="#e06c75"
+
+# Download
+theme[download_start]="#3e4451"
+theme[download_mid]="#56b6c2"
+theme[download_end]="#61afef"
+
+# Upload
+theme[upload_start]="#3e4451"
+theme[upload_mid]="#c678dd"
+theme[upload_end]="#e06c75"
+
+# Processes
+theme[process_start]="#98c379"
+theme[process_mid]="#e5c07b"
+theme[process_end]="#e06c75"
